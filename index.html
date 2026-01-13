@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Fungsi</title>
+    <style>
+        body { font-family: sans-serif; background: #1e3c72; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: rgba(0,0,0,0.3); padding: 25px; border-radius: 15px; width: 350px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        input, select, button { width: 100%; padding: 10px; margin: 8px 0; border-radius: 8px; border: none; }
+        button { background: #00c6ff; cursor: pointer; font-weight: bold; }
+        .result { background: rgba(255,255,255,0.1); padding: 10px; margin-top: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Komposisi & Invers</h2>
+        <p>f(x) = ax + b</p>
+        <input type="number" id="a" placeholder="a">
+        <input type="number" id="b" placeholder="b">
+        <p>g(x) = cx + d</p>
+        <input type="number" id="c" placeholder="c">
+        <input type="number" id="d" placeholder="d">
+        <select id="pilihan">
+            <option value="fog">f(g(x))</option>
+            <option value="gof">g(f(x))</option>
+            <option value="inversf">Invers f(x)</option>
+        </select>
+        <button onclick="hitung()">Hitung</button>
+        <div class="result" id="hasil">Hasil di sini</div>
+    </div>
+    <script>
+        function hitung() {
+            let a = parseFloat(document.getElementById("a").value);
+            let b = parseFloat(document.getElementById("b").value);
+            let c = parseFloat(document.getElementById("c").value);
+            let d = parseFloat(document.getElementById("d").value);
+            let pilih = document.getElementById("pilihan").value;
+            let res = "";
+            if(pilih==="fog") res = `f(g(x)) = ${a*c}x + ${a*d+b}`;
+            else if(pilih==="gof") res = `g(f(x)) = ${c*a}x + ${c*b+d}`;
+            else if(pilih==="inversf") res = a!==0 ? `f⁻¹(x) = (x - ${b}) / ${a}` : "Tidak ada";
+            document.getElementById("hasil").innerText = res;
+        }
+    </script>
+</body>
+</html>
